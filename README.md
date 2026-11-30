@@ -31,9 +31,9 @@ endpoints.
 
 To generate a Personal API Token:
 
-1. Open the **My Organization** screen from your profile avatar at the bottom left.
-2. Go to the **Security** section and find the **Personal Access Key** card.
-3. Press **Generate Key** to generate your token.
+1. In the left sidebar, go to **Organization** > **Security**.
+2. Find the **Personal access key** section.
+3. Select **Generate key** to generate your token.
 
 ![Token Generation](images/PAT.png)
 
@@ -176,6 +176,9 @@ change.
   Optional; defaults to `https://auth.appcircle.io`.
 - `apiEndpoint`: Base URL of the self-hosted Appcircle API server. Optional;
   defaults to `https://api.appcircle.io`.
+- Set `authEndpoint` and `apiEndpoint` together. If you set only one of them,
+  the step stops before it sends a request, so a self-hosted token never goes to
+  the Appcircle cloud.
 
 > **Self-signed or private CA certificates:** If your self-hosted Appcircle server
 > uses a self-signed certificate (or one issued by a private/internal CA), requests
