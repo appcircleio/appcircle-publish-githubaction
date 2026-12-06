@@ -1,8 +1,8 @@
-name: 'Appcircle Publish'
+name: 'Appcircle Publish to Stores'
 author: 'appcircleio'
 description:
-  'Upload a binary to an Appcircle Publish profile and/or trigger its publish
-  flow.'
+  'Upload iOS and Android builds from CI/CD and publish to the App Store,
+  TestFlight, Google Play, AppGallery and Intune.'
 
 branding:
   icon: 'upload-cloud'

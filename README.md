@@ -1,4 +1,4 @@
-## Appcircle Publish
+## Appcircle Publish to Stores
 
 Upload an application binary to an Appcircle **Publish** profile and/or trigger
 its publish flow (app store publishing) directly from your GitHub workflow.
@@ -75,7 +75,7 @@ platform).
 > fully automated CI runs, use a publish flow without manual steps, unless your
 > release policy requires an approval.
 
-## How to use Appcircle Publish Action
+## How to use Appcircle Publish to Stores Action
 
 Replace `<version>` with a release tag from the
 [Releases](https://github.com/appcircleio/appcircle-publish-githubaction/releases)
