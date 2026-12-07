@@ -1,6 +1,6 @@
 import * as core from '@actions/core'
 
-import { getToken } from './api/authApi'
+import { getToken, validateEndpoints } from './api/authApi'
 import {
   checkTaskStatus,
   getActivePublishCountForProfile,
@@ -39,6 +39,7 @@ export async function run(): Promise<void> {
     const publish = asBool(core.getInput('publish'))
     const subOrganizationName = core.getInput('subOrganizationName')
 
+    validateEndpoints(authEndpoint, apiEndpoint)
     setApiEndpoint(apiEndpoint)
 
     // --- Validation -------------------------------------------------------
@@ -127,13 +128,7 @@ export async function run(): Promise<void> {
         publishProfileId,
         appPath
       })
-      const ok = await checkTaskStatus(uploadResponse.taskId)
-      if (!ok) {
-        core.setFailed(
-          `${uploadResponse.taskId} id upload request failed with status Cancelled`
-        )
-        return
-      }
+      await checkTaskStatus(uploadResponse.taskId)
       appVersionId = await getLatestAppVersionId({ platform, publishProfileId })
       console.log(
         `${appPath} uploaded to the Appcircle Publish profile '${publishProfile}' successfully`

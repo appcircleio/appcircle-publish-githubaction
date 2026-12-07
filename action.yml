@@ -1,8 +1,8 @@
-name: 'Appcircle Publish'
+name: 'Appcircle Publish to Stores'
 author: 'appcircleio'
 description:
-  'Upload a binary to an Appcircle Publish profile and/or trigger its publish
-  flow.'
+  'Upload iOS and Android builds from CI/CD and publish to the App Store,
+  TestFlight, Google Play, AppGallery and Intune.'
 
 branding:
   icon: 'upload-cloud'
@@ -16,13 +16,15 @@ inputs:
   authEndpoint:
     description:
       'Optional: Authentication endpoint URL for self-hosted Appcircle
-      installations. Defaults to the Appcircle cloud.'
+      installations. Defaults to the Appcircle cloud. Set both authEndpoint and
+      apiEndpoint for a self-hosted server, or leave both empty.'
     required: false
     default: 'https://auth.appcircle.io'
   apiEndpoint:
     description:
       'Optional: API endpoint URL for self-hosted Appcircle installations.
-      Defaults to the Appcircle cloud.'
+      Defaults to the Appcircle cloud. Set both authEndpoint and apiEndpoint for
+      a self-hosted server, or leave both empty.'
     required: false
     default: 'https://api.appcircle.io'
   subOrganizationName:
